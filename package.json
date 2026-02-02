@@ -1,0 +1,34 @@
+{
+  "name": "elevar-equity-aif-disclosures",
+  "version": "1.0.0",
+  "description": "Elevar Equity Alternative Investment Fund Disclosures",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "nodemon server.js",
+    "client": "cd client && npm start",
+    "build": "cd client && npm run build",
+    "install-client": "cd client && npm install"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "deps": "^1.0.0",
+    "express": "^4.18.2",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.1"
+  },
+  "keywords": [
+    "react",
+    "nodejs",
+    "express",
+    "elevar-equity",
+    "aif",
+    "disclosures"
+  ],
+  "author": "Elevar Equity",
+  "license": "MIT"
+}
