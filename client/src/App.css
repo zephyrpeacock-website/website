@@ -90,10 +90,43 @@ body {
    =================================== */
 .sr-only {
     position: absolute;
-    left: -9999px;
     width: 1px;
     height: 1px;
+    padding: 0;
+    margin: -1px;
     overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+.sr-only:focus {
+    position: static;
+    width: auto;
+    height: auto;
+    padding: inherit;
+    margin: inherit;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+}
+
+/* Skip to main content link */
+.skip-to-main {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--primary-green);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    text-decoration: none;
+    z-index: 1000;
+    font-weight: 600;
+    border-radius: 0 0 0.5rem 0;
+}
+
+.skip-to-main:focus {
+    top: 0;
 }
 
 /* ===================================
@@ -295,6 +328,12 @@ body {
     overflow: hidden;
     cursor: pointer;
     box-shadow: 0 2px 8px var(--glass-shadow);
+    display: block;
+}
+
+.scheme-card:focus {
+    outline: 3px solid var(--primary-green);
+    outline-offset: 2px;
 }
 
 .scheme-card:hover {
@@ -431,6 +470,13 @@ body {
     transition: var(--transition);
     letter-spacing: -0.01em;
     box-shadow: 0 2px 8px var(--glass-shadow);
+}
+
+.contact-link:focus,
+.scheme-contact-link:focus,
+.back-button:focus {
+    outline: 3px solid var(--primary-green);
+    outline-offset: 2px;
 }
 
 .contact-link:hover {
