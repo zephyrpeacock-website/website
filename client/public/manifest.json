@@ -1,0 +1,15 @@
+{
+  "short_name": "Elevar Equity",
+  "name": "Elevar Equity AIF Disclosures",
+  "icons": [
+    {
+      "src": "img/Elevar black transparent logo.png",
+      "sizes": "any",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#FFFFFF",
+  "background_color": "#FFFFFF"
+}
