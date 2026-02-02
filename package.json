@@ -6,9 +6,10 @@
   "scripts": {
     "start": "node server.js",
     "server": "nodemon server.js",
-    "client": "cd client && npm start",
-    "dev": "concurrently \"npm run server\" \"npm run client\"",
-    "install-client": "cd client && npm install"
+    "client": "npm --prefix client start",
+    "build": "npm --prefix client run build",
+    "install-client": "npm --prefix client install",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
   },
   "dependencies": {
     "cors": "^2.8.5",
@@ -19,14 +20,5 @@
     "concurrently": "^8.2.2",
     "nodemon": "^3.0.1"
   },
-  "keywords": [
-    "react",
-    "nodejs",
-    "express",
-    "elevar-equity",
-    "aif",
-    "disclosures"
-  ],
-  "author": "Elevar Equity",
   "license": "MIT"
 }
