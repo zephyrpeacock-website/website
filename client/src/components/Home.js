@@ -40,7 +40,7 @@ const Home = () => {
           <div className="aif-schemes-section">
             <h2 className="schemes-title">Our Investment Schemes</h2>
             <div className="schemes-grid">
-              <Link to="/elevar-i-iv-aif" className="scheme-card scheme-card-primary" aria-label="View details for Elevar I-IV AIF, SEBI Registered Category II Alternative Investment Fund">
+              <Link to="/elevar-i-iv-aif" className="scheme-card scheme-card-primary" aria-label="Elevar I-IV AIF">
                 <div className="scheme-card-inner">
                   <h3 className="scheme-name">Elevar I-IV AIF</h3>
                   <p className="scheme-description">SEBI Registered Category II Alternative Investment Fund</p>
@@ -56,7 +56,7 @@ const Home = () => {
                 </div>
               </Link>
               
-              <Link to="/ee-fi-aif" className="scheme-card scheme-card-secondary" aria-label="View details for EE-Fi AIF, SEBI Registered Category II Alternative Investment Fund">
+              <Link to="/ee-fi-aif" className="scheme-card scheme-card-secondary" aria-label="EE-Fi AIF">
                 <div className="scheme-card-inner">
                   <h3 className="scheme-name">EE-Fi AIF</h3>
                   <p className="scheme-description">SEBI Registered Category II Alternative Investment Fund</p>
