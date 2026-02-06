@@ -404,7 +404,7 @@ body {
 .scheme-date {
     font-size: 0.8125rem;
     font-weight: 400;
-    color: var(--text-tertiary);
+    color: #757575;
 }
 
 .scheme-arrow {
