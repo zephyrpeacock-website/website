@@ -2,19 +2,22 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Home from './components/Home';
-import ElevarIivAif from './components/ElevarIivAif';
-import EeFiAif from './components/EeFiAif';
+import AifDetail from './components/AifDetail';
+import { funds } from './data/funds';
 
 function App() {
   return (
     <Router>
-      <div className="App">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/elevar-i-iv-aif" element={<ElevarIivAif />} />
-          <Route path="/ee-fi-aif" element={<EeFiAif />} />
-        </Routes>
-      </div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        {funds.map(fund => (
+          <Route
+            key={fund.id}
+            path={fund.path}
+            element={<AifDetail fund={fund} />}
+          />
+        ))}
+      </Routes>
     </Router>
   );
 }

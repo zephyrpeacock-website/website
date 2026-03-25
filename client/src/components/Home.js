@@ -1,108 +1,97 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { funds, complianceOfficer } from '../data/funds';
 
 const Home = () => {
   const currentYear = new Date().getFullYear();
 
   useEffect(() => {
-    document.title = 'Elevar Equity - Alternative Investment Fund Disclosures';
+    document.title = 'Zephyr Peacock — Alternative Investment Funds';
   }, []);
 
   return (
-    <div className="home-container">
-      {/* Skip to main content link */}
+    <div>
       <a href="#main-content" className="skip-to-main">
         Skip to main content
       </a>
 
-      {/* Animated Background */}
-      <div className="animated-background" aria-hidden="true">
-        <div className="gradient-orb orb-1"></div>
-        <div className="gradient-orb orb-2"></div>
-        <div className="gradient-orb orb-3"></div>
-        <div className="grid-overlay"></div>
-      </div>
+      {/* ── White Site Header with Logo ── */}
+      <header className="site-header" role="banner">
+        <div className="site-header-inner">
+          <img
+            src="/img/ZP logo.jpg"
+            alt="Zephyr Peacock"
+            className="site-logo"
+          />
+          <p className="header-sebi-note">
+            SEBI Registered<span>Alternative Investment Funds</span>
+          </p>
+        </div>
+      </header>
 
-      {/* Main Content */}
-      <div className="content-wrapper">
-        {/* Header/Logo Section */}
-        <header className="header-section">
-          <div className="logo-container">
-            <img src="/img/logo.png" alt="Elevar Equity Logo" className="main-logo" />
-          </div>
-        </header>
+      {/* ── Teal Description Banner ── */}
+      <section className="desc-banner" aria-label="About Zephyr Peacock">
+        <div className="desc-banner-inner anim-fade-up">
+          <span className="desc-eyebrow">About Us</span>
+          <p className="desc-text">
+            <strong>Zephyr Peacock (ZP)</strong> provides equity financing for
+            fast growing, early to growth stage companies led by strong
+            entrepreneurs and management teams.
+          </p>
+        </div>
+      </section>
 
-        <main id="main-content">
-          {/* Visually Hidden H1 for Accessibility */}
-          <h1 className="sr-only">Elevar Equity - Alternative Investment Fund Disclosures</h1>
+      {/* ── Funds Section ── */}
+      <main id="main-content" className="funds-section" role="main">
+        <h1 className="sr-only">Zephyr Peacock — Alternative Investment Funds</h1>
+        <p className="section-eyebrow anim-fade-up">Disclosure</p>
+        <h2 className="section-heading anim-fade-up anim-delay-1">
+          Our <span>Investment Funds</span>
+        </h2>
 
-          {/* AIF Schemes Section */}
-          <div className="aif-schemes-section">
-            <h2 className="schemes-title">Our Investment Schemes</h2>
-            <div className="schemes-grid">
-              <Link to="/elevar-i-iv-aif" className="scheme-card scheme-card-primary" aria-label="Elevar I-IV AIF">
-                <div className="scheme-card-inner">
-                  <h3 className="scheme-name">Elevar I-IV AIF</h3>
-                  <p className="scheme-description">SEBI Registered Category II Alternative Investment Fund</p>
-                  <div className="scheme-meta">
-                    <span className="scheme-reg">IN/AIF2/18-19/0545</span>
-                    <span className="scheme-date">Registered: 21-May-2018</span>
-                  </div>
-                  <div className="scheme-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                  </div>
-                </div>
-              </Link>
-              
-              <Link to="/ee-fi-aif" className="scheme-card scheme-card-secondary" aria-label="EE-Fi AIF">
-                <div className="scheme-card-inner">
-                  <h3 className="scheme-name">EE-Fi AIF</h3>
-                  <p className="scheme-description">SEBI Registered Category II Alternative Investment Fund</p>
-                  <div className="scheme-meta">
-                    <span className="scheme-reg">IN/AIF2/21-22/0927</span>
-                    <span className="scheme-date">Registered: 02-Sep-2021</span>
-                  </div>
-                  <div className="scheme-arrow" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M12 5l7 7-7 7"/>
-                    </svg>
-                  </div>
-                </div>
-              </Link>
-            </div>
-          </div>
+        <div className="funds-grid" role="list">
+          {funds.map((fund, i) => (
+            <Link
+              key={fund.id}
+              to={fund.path}
+              className={`fund-card anim-fade-up anim-delay-${i + 2}`}
+              aria-label={`View details for ${fund.name}`}
+              role="listitem"
+            >
+              <span className={`fund-badge ${fund.category === 'Category I' ? 'badge-cat-i' : 'badge-cat-ii'}`}>
+                {fund.category}
+              </span>
 
-          {/* Contact Section */}
-          <div className="contact-section">
-            <h2 className="contact-title">Contact</h2>
-            <div className="contact-info">
-              <p className="contact-label">Compliance Officer</p>
-              <a 
-                href="mailto:cco@elevarequity.com" 
-                className="contact-link"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Email Compliance Officer at cco@elevarequity.com"
-              >
-                <div className="contact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
-                  </svg>
-                </div>
-                <span>cco@elevarequity.com</span>
-              </a>
-            </div>
-          </div>
-        </main>
+              <h3 className="fund-name">{fund.name}</h3>
+              <p className="fund-manager">{fund.investmentManager}</p>
 
-        {/* Footer */}
-        <footer className="footer-section">
-          <p>©{currentYear} Elevar Equity. All rights reserved.</p>
-        </footer>
-      </div>
+              <div className="fund-divider" aria-hidden="true" />
+
+              <div className="fund-sebi-row">
+                <span className="fund-sebi-label">SEBI Registration</span>
+                <span className="fund-sebi-num">{fund.sebi}</span>
+              </div>
+              <div className="fund-sebi-row">
+                <span className="fund-sebi-label">Scores ID</span>
+                <span className="fund-sebi-num">{fund.scoresId}</span>
+              </div>
+
+              <div className="fund-cta" aria-hidden="true">
+                View details
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M3 8h10M9 4l4 4-4 4" />
+                </svg>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </main>
+
+      {/* ── Footer ── */}
+      <footer className="site-footer" role="contentinfo">
+        <p>Compliance Officer — {complianceOfficer}</p>
+        <p>© {currentYear} Zephyr Peacock. All rights reserved.</p>
+      </footer>
     </div>
   );
 };

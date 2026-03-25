@@ -1,15 +1,15 @@
 {
-  "short_name": "Elevar Equity",
-  "name": "Elevar Equity AIF Disclosures",
+  "short_name": "Zephyr Peacock",
+  "name": "Zephyr Peacock — Alternative Investment Funds",
   "icons": [
     {
-      "src": "img/favicon.png",
+      "src": "img/ZP logo.jpg",
       "sizes": "any",
-      "type": "image/png"
+      "type": "image/jpeg"
     }
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#FFFFFF",
-  "background_color": "#FFFFFF"
+  "theme_color": "#0D5E7C",
+  "background_color": "#F0F4F2"
 }

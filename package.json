@@ -1,7 +1,7 @@
 {
-  "name": "elevar-equity-aif-disclosures",
+  "name": "zephyr-peacock-AIF-disclosures",
   "version": "1.0.0",
-  "description": "Elevar Equity Alternative Investment Fund Disclosures",
+  "description": "Zephyr Peacock Alternative Investment Fund Disclosures",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
