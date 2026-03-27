@@ -112,6 +112,11 @@ body {
   outline-offset: 2px;
 }
 
+/* Main regions are focused programmatically on route changes */
+main:focus-visible {
+  outline: none;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
@@ -412,7 +417,8 @@ body {
   transform: translateX(-6px);
 }
 
-.fund-card:hover .fund-cta {
+.fund-card:hover .fund-cta,
+.fund-card:focus-visible .fund-cta {
   opacity: 1;
   transform: translateX(0);
 }

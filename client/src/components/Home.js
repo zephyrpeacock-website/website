@@ -1,12 +1,14 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { funds, complianceOfficer } from '../data/funds';
 
 const Home = () => {
   const currentYear = new Date().getFullYear();
+  const mainContentRef = useRef(null);
 
   useEffect(() => {
     document.title = 'Zephyr Peacock — Alternative Investment Funds';
+    mainContentRef.current?.focus();
   }, []);
 
   return (
@@ -20,7 +22,7 @@ const Home = () => {
         <div className="site-header-inner">
           <img
             src="/img/ZP logo.jpg"
-            alt="Zephyr Peacock"
+            alt="Zephyr Peacock logo"
             className="site-logo"
           />
           <p className="header-sebi-note">
@@ -30,9 +32,9 @@ const Home = () => {
       </header>
 
       {/* ── Teal Description Banner ── */}
-      <section className="desc-banner" aria-label="About Zephyr Peacock">
+      <section className="desc-banner" aria-labelledby="about-zephyr-heading">
         <div className="desc-banner-inner anim-fade-up">
-          <span className="desc-eyebrow">About Us</span>
+          <span id="about-zephyr-heading" className="desc-eyebrow">About Us</span>
           <p className="desc-text">
             <strong>Zephyr Peacock (ZP)</strong> provides equity financing for
             fast growing, early to growth stage companies led by strong
@@ -42,14 +44,26 @@ const Home = () => {
       </section>
 
       {/* ── Funds Section ── */}
-      <main id="main-content" className="funds-section" role="main">
+      <main
+        id="main-content"
+        className="funds-section"
+        role="main"
+        aria-labelledby="funds-heading"
+        tabIndex={-1}
+        ref={mainContentRef}
+      >
         <h1 className="sr-only">Zephyr Peacock — Alternative Investment Funds</h1>
-        <p className="section-eyebrow anim-fade-up">Disclosure</p>
-        <h2 className="section-heading anim-fade-up anim-delay-1">
+        <p id="funds-disclosure-label" className="section-eyebrow anim-fade-up">Disclosure</p>
+        <h2 id="funds-heading" className="section-heading anim-fade-up anim-delay-1">
           Our <span>Investment Funds</span>
         </h2>
 
-        <div className="funds-grid" role="list">
+        <div
+          className="funds-grid"
+          role="list"
+          aria-labelledby="funds-heading"
+          aria-describedby="funds-disclosure-label"
+        >
           {funds.map((fund, i) => (
             <Link
               key={fund.id}
@@ -78,7 +92,7 @@ const Home = () => {
 
               <div className="fund-cta" aria-hidden="true">
                 View details
-                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" />
                 </svg>
               </div>
